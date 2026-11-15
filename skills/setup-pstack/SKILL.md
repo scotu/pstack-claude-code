@@ -17,7 +17,7 @@ This build runs on Claude Code with Codex as a second model family. These rules 
 - **Detect Claude models** as the adapter's setup-pstack section says: the `Agent` tool's `model` values and their efforts.
 - **Detect Codex:** `codex --version` and `codex login status`. When both pass, ask the user which Codex models they want pstack to use. Never assume a catalog. `default` means Codex's own configured model, run with no `-m`.
 - **Confirm each model** with the user, with these fields:
-  - family: `claude` or `codex`;
+  - family: `claude` or `codex`. Fable is `claude`;
   - tier: `frontier`, `strong` or `light`;
   - `tools`: yes or no;
   - executor: `agent <model> <effort>` or `codex <model> <effort>`;
@@ -26,7 +26,7 @@ This build runs on Claude Code with Codex as a second model family. These rules 
 
 **Budget (step 3).** Claude models use the adapter's ladder. Codex efforts are `max` > `xhigh` > `high` > `medium` > `low` > `minimal`, limited to the levels each model lists under `supported_reasoning_levels` in `~/.codex/models_cache.json`. A model without `max` falls back to `xhigh`, so `unlimited` puts Codex at `max` where the model has it. `ultra` stays out of the ladder: it adds Codex's own delegation, and a Codex seat is a leaf.
 
-**Defaults (step 5).** With Codex available, start from this block, replacing each `codex default` with the Codex model the user confirmed for that tier. Every panel lists both families. `pstack-economy` decides how many entries run: architect runners none at lean width, interrogate reviewers the one entry whose family differs from the author's, and arena runners both. The rest of upstream's roles keep their defaults, with each `grok-*` slug written as `codex default <effort>`.
+**Defaults (step 5).** With Codex available, start from this block, replacing each `codex default` with the Codex model the user confirmed for that tier. Every panel lists both families. `pstack-economy` decides how many entries run: architect runners none at lean width, interrogate reviewers the one entry whose family differs from the author's, and arena runners both. The rest of upstream's roles keep their defaults, with each non-Claude slug (`gemini-*`, or `grok-*` in an older rule) written as `codex default <effort>`.
 
 ```
 arena runners: opus xhigh, codex default xhigh
@@ -37,7 +37,7 @@ codex wrapper: haiku medium
 
 Without Codex, the defaults are Claude-only: every `codex` entry becomes `inherit-parent`, and you say once that panels lose their second family.
 
-**Write (step 5).** Write `~/.claude/rules/pstack-models.md` as the adapter says. Start it with a `# Models this profile can reach` comment block, one `#` line per inventory model with its fields, then the `# budget` line and the role lines.
+**Write (step 5).** Write `~/.claude/rules/pstack-models.md` as the adapter says. Start it with a `# Models this profile can reach` comment block, one `#` line per inventory model with its fields, then the `# defaults: 2` line, the `# budget` line and the role lines.
 
 **When chezmoi manages `~/.claude`** (`chezmoi source-path ~/.claude` succeeds), write the rule into the chezmoi source, because `chezmoi apply` would overwrite the target or flag it as drift.
 - The file is `chezmoi source-path ~/.claude/rules/pstack-models.md` when the rule is already managed. Otherwise it is `pstack-models.md.tmpl` in the `rules/` folder under `chezmoi source-path ~/.claude`. Keep an existing file's name.
