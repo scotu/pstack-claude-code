@@ -21,7 +21,7 @@ Upstream pstack assumes model calls are cheap. Here they draw on two subscriptio
 Panel roles in `~/.claude/rules/pstack-models.md` list both families. Without going wide, run only these entries:
 - architect runners: none, because the parent designs;
 - interrogate reviewers: the one entry whose family differs from the author's;
-- arena runners: the first two;
+- arena runners: two, the first Claude entry and the first Codex entry, where a non-Claude slug counts as Codex when Codex is available. With only one family listed, the first two;
 - arena cross-judge pool: the one entry whose family differs from the parent's, only when the task is at `hardest tasks` difficulty (cross-cutting design, gnarly concurrency, subtle algorithms: the changes poteto-mode sends to `hardest tasks`). Below that, none, and the parent judges.
 
 The full list is the go-wide width, not the default.
