@@ -27,7 +27,7 @@ class EconomySkillTest(unittest.TestCase):
 
     def test_lean_table_matches_hermes(self):
         self.assertEqual(table_patterns(skill("pstack-economy"), "Lean widths"), [
-            "swarm, coverage slices", "swarm, races and best-of", "architect", "arena", "interrogate",
+            "swarm, coverage slices", "swarm, races and best-of", "arena", "interrogate",
             "reflect, why, how, poteto-mode subagents", "live verification", "autopilot audit tick",
             "second-opinion Codex runs (`/codex:review`, `/codex:rescue`)"])
 
@@ -66,7 +66,7 @@ class SetupInventoryTest(unittest.TestCase):
 
     def test_alternating_defaults(self):
         text = self.fork()
-        for panel in ("arena runners", "interrogate reviewers", "architect runners"):
+        for panel in ("arena runners", "interrogate reviewers"):
             entries = role(text, panel)
             self.assertEqual(len(entries), 2, panel)
             self.assertFalse(entries[0].startswith("codex"), panel)
@@ -89,7 +89,7 @@ class SetupInventoryTest(unittest.TestCase):
 
     def test_economy_names_lean_runs_per_panel(self):
         text = skill("pstack-economy")
-        self.assertIn("architect runners: none", text)
+        self.assertNotIn("architect runners", text)
         self.assertIn("interrogate reviewers: the one entry whose family differs", text)
 
     def test_arena_cross_judge_only_for_hardest_tasks(self):

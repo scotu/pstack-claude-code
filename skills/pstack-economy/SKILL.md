@@ -14,15 +14,14 @@ Upstream pstack assumes model calls are cheap. Here they draw on two subscriptio
 
 ## Duplicated and divided work
 
-- **Divided work:** several agents each do a different piece. Examples are swarm coverage slices, `how` explorers on distinct angles, `why` investigators per evidence category, `reflect`'s three lenses, and poteto-mode delegates. Run it as the skill says, with subagents as needed.
+- **Divided work:** several agents each do a different piece. Examples are swarm coverage slices, `how` explorers on distinct angles, `why` investigators per evidence category, and poteto-mode delegates. Run it as the skill says, with subagents as needed.
 - **Duplicated work:** several agents do the same piece. Examples are races, best-of, several candidates for one artifact, several reviewers with one prompt, repeated verification lanes, and periodic re-checks. Run the lean width below.
 - **Free-executor exemption (dormant).** Duplicated work may run on a free executor when its output stays advisory, meaning it never merges, dispatches, stands down, or decides. No executor in Claude Code is free today, so this exemption applies only if one is added to the inventory.
 
 Panel roles in `~/.claude/rules/pstack-models.md` list both families. Without going wide, run only these entries:
-- architect runners: none, because the parent designs;
 - interrogate reviewers: the one entry whose family differs from the author's;
 - arena runners: two, the first Claude entry and the first Codex entry, where a non-Claude slug counts as Codex when Codex is available. With only one family listed, the first two;
-- arena cross-judge pool: the one entry whose family differs from the parent's, only when the task is at `hardest tasks` difficulty (cross-cutting design, gnarly concurrency, subtle algorithms: the changes poteto-mode sends to `hardest tasks`). Below that, none, and the parent judges.
+- arena cross-judge pool: the one entry whose family differs from the parent's, only when the task is at `hardest tasks` difficulty (cross-cutting design, gnarly concurrency, subtle algorithms: the hardest or subtlest work, which poteto-mode raises a level for). Below that, none, and the parent judges.
 
 The full list is the go-wide width, not the default.
 
@@ -32,7 +31,6 @@ The full list is the go-wide width, not the default.
 |---|---|---|
 | swarm, coverage slices | one worker per slice, no cap | — |
 | swarm, races and best-of | no race, one worker per arm | upstream races |
-| architect | one design by the parent that names the alternatives it rejected and why, with no runners | 2 to 3 runners |
 | arena | 2 candidates, one per family when Codex is available, judged by the parent against the rubric. At `hardest tasks` difficulty, one read-only cross-judge from the family that is not the parent's judges too. A parent-only judgment is same-family for the parent's own candidate, so the synthesis note says so | 3 candidates plus a cross-judge |
 | interrogate | 1 reviewer from the family that did not write the code | one reviewer per configured model |
 | reflect, why, how, poteto-mode subagents | as upstream (divided work) | — |
