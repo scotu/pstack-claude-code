@@ -78,7 +78,8 @@ class SetupInventoryTest(unittest.TestCase):
         self.assertIn("`max` > `xhigh` > `high` > `medium` > `low` > `minimal`", text)
         self.assertIn("~/.codex/models_cache.json", text)
         self.assertIn("`ultra`", text)
-        self.assertNotIn("with no `max`", text)
+        # Only the fork block: upstream's Gemini 4 Neon sentence says "with no `max`" about Gemini.
+        self.assertNotIn("with no `max`", text.split("## Steps")[0])
 
     def test_rule_goes_through_chezmoi_when_managed(self):
         text = self.fork()
