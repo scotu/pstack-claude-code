@@ -36,7 +36,7 @@ codex wrapper: haiku medium
 
 Without Codex, the defaults are Claude-only: every `codex` entry becomes `inherit-parent`, and you say once that panels lose their second family.
 
-**Write (step 5).** Write `~/.claude/rules/pstack-models.md` as the adapter says. Start it with a `# Models this profile can reach` comment block, one `#` line per inventory model with its fields, then the `# defaults: 2` line, the `# budget` line and the role lines.
+**Write (step 5).** Write `~/.claude/rules/pstack-models.md` as the adapter says. Start it with a `# Models this profile can reach` comment block, one `#` line per inventory model with its fields, then the `# defaults: 3` line, the `# budget` line and the role lines.
 
 **When chezmoi manages `~/.claude`** (`chezmoi source-path ~/.claude` succeeds), write the rule into the chezmoi source, because `chezmoi apply` would overwrite the target or flag it as drift.
 - The file is `chezmoi source-path ~/.claude/rules/pstack-models.md` when the rule is already managed. Otherwise it is `pstack-models.md.tmpl` in the `rules/` folder under `chezmoi source-path ~/.claude`. Keep an existing file's name.
