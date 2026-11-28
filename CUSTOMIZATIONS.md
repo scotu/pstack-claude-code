@@ -54,11 +54,11 @@ Touches: docs/harness/claude-code.md
 Check: python3 -m unittest tests.test_skills.OnAdapterHookTest passes
 
 ## C-005 — audit tick: background watcher instead of an hourly root loop  [active]
-Intent: programs arm a background watcher (pstack-audit-watch.py --watch via Bash run_in_background, never Monitor) that does mechanical liveness checks for free and exits only on a change, waking the root for the judgment half; the hourly /loop 1h root tick only when going wide. check-plan.mjs accepts /loop 1h or pstack-audit-watch as the program marker.
+Intent: programs arm a background watcher (pstack-audit-watch.py --watch via Bash run_in_background, never Monitor) that does mechanical liveness checks for free and exits only on a change, waking the root for the judgment half; the hourly /loop 1h root tick only when going wide.
 Why: an hourly tick on a subscription model re-audits unchanged state; mechanical checks need no model, and judgment is needed only when something changed.
 Spec: https://github.com/scotu/agent-plugin-factory/blob/main/docs/specs/2026-10-26-pstack-claude-code-design.md
-Touches: skills/pstack-economy/SKILL.md, skills/pstack-economy/audit-watch/, skills/poteto-mode/playbooks/multi-phase-plan.md, skills/poteto-mode/playbooks/autopilot-full.md, skills/poteto-mode/scripts/check-plan.mjs
-Check: python3 -m unittest tests.test_audit_watch tests.test_check_plan tests.test_principles.EconomyPrincipleTest passes
+Touches: skills/pstack-economy/SKILL.md, skills/pstack-economy/audit-watch/, skills/poteto-mode/playbooks/autopilot-full.md
+Check: python3 -m unittest tests.test_audit_watch tests.test_principles.EconomyPrincipleTest passes
 
 ## C-003 — setup-pstack: two-family inventory and panel defaults  [active]
 Intent: setup-pstack builds a confirmed inventory of Claude and Codex models (family, tier, tools, executor, cost class), detects Codex with codex --version and codex login status, uses the Codex effort ladder that C-007 defines, writes ~/.claude/rules/pstack-models.md with the inventory as comment lines, and defaults every panel (arena runners, interrogate reviewers, architect runners) to one Claude and one Codex entry, with grok slugs written as codex default; Claude-only with a note when Codex is missing. pstack-economy names how many panel entries run at lean width.
@@ -67,12 +67,13 @@ Spec: https://github.com/scotu/agent-plugin-factory/blob/main/docs/specs/2026-10
 Touches: skills/setup-pstack/SKILL.md, skills/pstack-economy/SKILL.md
 Check: python3 -m unittest tests.test_skills.SetupInventoryTest passes
 
-## C-004 — poteto-mode: one live lane per distinct check  [active]
+## C-004 — poteto-mode: one live lane per distinct check  [retired]
 Intent: multi-phase plans run one live-verification lane per distinct check (no repeats) and state "(N lanes)"; ten lanes only when going wide. check-plan.mjs accepts both phrasings and requires lanes numbered exactly 1..N.
 Why: ten lanes repeat about five distinct checks; the repeats spend quota without adding coverage.
 Spec: https://github.com/scotu/agent-plugin-factory/blob/main/docs/specs/2026-10-26-pstack-claude-code-design.md
 Touches: skills/poteto-mode/scripts/check-plan.mjs, skills/poteto-mode/playbooks/multi-phase-plan.md
 Check: python3 -m unittest tests.test_check_plan tests.test_principles.EconomyPrincipleTest passes
+Retired: 2026-11-29. Upstream 0.15.48 rewrote multi-phase-plan.md without live lanes and deleted check-plan.mjs, so there are no lanes left to trim. The ten-lanes-only-when-going-wide rule still holds tree-wide through P-1 and EconomyPrincipleTest.
 
 ## C-006 — arena: cross-family judge only at hardest-tasks difficulty  [active]
 Intent: a lean arena (one Claude and one Codex candidate) is judged by the parent alone, and its synthesis note says the judgment is same-family for the parent's own candidate; when the task is at `hardest tasks` difficulty (cross-cutting design, gnarly concurrency, subtle algorithms), one read-only cross-judge from the family that is not the parent's judges too, from the arena cross-judge pool. Wider judging only when going wide.
