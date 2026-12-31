@@ -32,6 +32,7 @@ The full list is the go-wide width, not the default.
 | swarm, coverage slices | one worker per slice, no cap | — |
 | swarm, races and best-of | no race, one worker per arm | upstream races |
 | arena | 2 candidates, one per family when Codex is available, judged by the parent against the rubric. At `hardest tasks` difficulty, one read-only cross-judge from the family that is not the parent's judges too. A parent-only judgment is same-family for the parent's own candidate, so the synthesis note says so | 3 candidates plus a cross-judge |
+| Eval and /no-prose | 1 run per distinct condition and task, with the same model across conditions. Use the arena judging rule for subjective scores. | Additional models or replicates and a separate blinded judge |
 | interrogate | 1 reviewer from the family that did not write the code | one reviewer per configured model |
 | reflect, why, how, poteto-mode subagents | as upstream (divided work) | — |
 | live verification | one lane per distinct check, with no repeats | ten lanes |

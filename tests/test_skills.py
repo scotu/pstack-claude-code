@@ -27,7 +27,7 @@ class EconomySkillTest(unittest.TestCase):
 
     def test_lean_table_matches_hermes(self):
         self.assertEqual(table_patterns(skill("pstack-economy"), "Lean widths"), [
-            "swarm, coverage slices", "swarm, races and best-of", "arena", "interrogate",
+            "swarm, coverage slices", "swarm, races and best-of", "arena", "Eval and /no-prose", "interrogate",
             "reflect, why, how, poteto-mode subagents", "live verification", "autopilot audit tick",
             "second-opinion Codex runs (`/codex:review`, `/codex:rescue`)"])
 
