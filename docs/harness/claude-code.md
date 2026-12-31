@@ -55,7 +55,7 @@ Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, 
 | `.cursor/skills/`, `~/.cursor/skills/` | `.claude/skills/`, `~/.claude/skills/` |
 | `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | `~/.claude/plugins/`, `.claude-plugin/plugin.json` |
 | `.cursor/rules/*.mdc`, always-applied rules | `CLAUDE.md`, or `AGENTS.md` when no `CLAUDE.md` exists. Claude Code never reads `.mdc` files. The model rule is the exception. See Models. |
-| `https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
+| `https://github.com/cursor/plugins/blob/6806285baa693aa11896f68bdb1b9d12d54ff779/pstack/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
 | Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.claude/projects/<slug>/<session>.jsonl`. The slug is the workspace path with each `/` and `.` changed to `-`, so `/Users/you/proj` is `-Users-you-proj`. The newest `.jsonl` directly in that folder is the current session. Its `<session>/subagents/` folder holds subagent transcripts. Read only this workspace's folder. |
 
 ## Cursor-only features
@@ -91,7 +91,7 @@ Upstream's tables above leave these out.
 | A Cursor restart | A Claude Code session that ends or restarts. Its subagents and background tasks are gone; worktrees and pushed branches remain. |
 | Nested subagents (a sub-coordinator spawning workers) | If a subagent cannot spawn subagents of its own, the coordinator spawns every worker, and sub-coordinators become tracks it keeps in its records. |
 | A live lane's own cloud VM, or a video on a lane VM | A worktree on this machine. Give each lane distinct ports, or run live lanes one at a time. Record video with the session's browser or computer-use tools, otherwise skip it with the line. |
-| Pinned or active chats, the sidebar | Ask the user which sessions are live, and check for running `claude` processes. |
+| Pinned or active chats, the sidebar | Use `worktree-audit.sh` with Python 3 to check current project and worktree session metadata. Ask the user which sessions are live. Missing history requires review. |
 | `.cursor/worktrees/`, `~/Library/Application Support/Cursor` caches | `.claude/worktrees/`; skip the Cursor caches. |
 | Cursor's `mcps/` directory, the enabled MCP servers | The session's MCP tools (`mcp__<server>__*`) and their server instructions. |
 | The image-generation tool, a generated image | Not available. Draw a Mermaid or ASCII diagram, and say the picture was skipped. |
